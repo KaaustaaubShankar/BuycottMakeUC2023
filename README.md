@@ -2,6 +2,8 @@
 
 **Scan a product's barcode, find the company behind it, and see how recent news covers that company on the Israel–Palestine conflict.** A 24-hour build from MakeUC 2023: a Flutter app, a Flask backend on Google Cloud Run, and a GDELT news dataset tagged with stance labels.
 
+**MakeUC 2023 — First Place Overall · Best Social Issues Hack · Best Use of Google Cloud · Wolfram Research Wolfram Award**
+
 [![Explainer site](https://img.shields.io/badge/explainer-site-2B4C7E)](TODO-kaaustaaub-netlify-url) [![License: MIT](https://img.shields.io/badge/license-MIT-1B1B1B)](LICENSE)
 
 ![Pipeline: scan, look up the brand, map it to a parent company, fuzzy-match against tagged news headlines, tally the majority label](results/pipeline.svg)
@@ -28,7 +30,7 @@ People who want to boycott (or support) a company over a political issue face tw
 | Data collection | GDELT 2.0 DOC API, one query per company for 122 large companies | [`scripts/fetch_gdelt.py`](scripts/fetch_gdelt.py) |
 | Stance tagging | A text classifier run over headlines (not included in this repo) | — |
 
-**What I built:** TODO(kaaustaaub): say which parts were yours (for example, the Flask backend and Cloud Run deployment) and which were teammates'.
+**What I built:** the Flask backend and its Google Cloud deployment (Cloud Run, Cloud Storage), and the Flutter front end. Team: Kaaustaaub Shankar, Arya Garg, Aniruddh Ramesh and Ary Sharma.
 
 ## What the data shows
 
@@ -100,7 +102,9 @@ site/           one-page explainer (static HTML/CSS, deployed on Netlify)
 
 ## Acknowledgements
 
-Built in 24 hours at MakeUC 2023 (University of Cincinnati) with help from the MakeUC mentors. Teammates: TODO(kaaustaaub): add names; the data-collection files came from a teammate's folder named "Arya contrib". UI wireframes: [Figma](https://www.figma.com/file/hLltpAIFZgDGJQ2jvNxi9M/app-layout?type=whiteboard&t=rD9BRoZCCu2BGTh9-6). Prize: TODO(kaaustaaub): add if any.
+Built in 24 hours at MakeUC 2023 (University of Cincinnati) with help from the MakeUC mentors. Team: Kaaustaaub Shankar, Arya Garg, Aniruddh Ramesh and Ary Sharma. UI wireframes: [Figma](https://www.figma.com/file/hLltpAIFZgDGJQ2jvNxi9M/app-layout?type=whiteboard&t=rD9BRoZCCu2BGTh9-6).
+
+**Awards at MakeUC 2023:** First Place Overall, Best Social Issues Hack, Best Use of Google Cloud, and the Wolfram Research Wolfram Award.
 
 News data from the [GDELT Project](https://www.gdeltproject.org/); product lookups from [go-upc.com](https://go-upc.com/).
 
