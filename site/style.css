@@ -1,0 +1,226 @@
+/*
+ * Design note — "the till receipt".
+ * Buycott starts at a checkout shelf with a barcode, so the page borrows from the paper trail of a purchase:
+ * warm receipt paper, a monospace face for headings and numbers, barcode stripes as section dividers,
+ * and figures framed as torn receipt slips. One stamp-ink blue is the only accent; nothing red/green, so no color reads as a verdict.
+ */
+
+:root {
+  --counter: #F1EEE6;   /* page background: the shop counter */
+  --paper:   #FBFAF6;   /* surface: receipt paper */
+  --ink:     #1B1B1B;   /* body text — 16.5:1 on paper */
+  --stamp:   #2B4C7E;   /* accent: stamp-ink blue — 8.3:1 on paper */
+  --muted:   #5E5B55;   /* secondary text — 6.4:1 on paper */
+  --rule:    #D9D4C7;   /* hairlines */
+
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --measure: 68ch;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--counter);
+  color: var(--ink);
+  font: 400 1.0625rem/1.65 var(--sans);
+}
+
+a { color: var(--stamp); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--stamp); outline-offset: 3px; border-radius: 2px; }
+
+.skip {
+  position: absolute; left: -999px; top: 0;
+  background: var(--ink); color: var(--paper); padding: .5rem 1rem;
+}
+.skip:focus { left: 1rem; top: 1rem; }
+
+/* ---------- the receipt column ---------- */
+
+.receipt {
+  max-width: 780px;
+  margin: 2.5rem auto;
+  background: var(--paper);
+  padding: 3rem clamp(1.25rem, 5vw, 3.5rem) 2.5rem;
+  position: relative;
+  box-shadow: 0 1px 2px rgba(27, 27, 27, .06), 0 8px 24px rgba(27, 27, 27, .06);
+}
+
+/* torn edges, top and bottom */
+.receipt::before,
+.receipt::after {
+  content: "";
+  position: absolute; left: 0; right: 0; height: 10px;
+  background:
+    linear-gradient(135deg, var(--counter) 5px, transparent 0) 0 0 / 10px 10px repeat-x,
+    linear-gradient(225deg, var(--counter) 5px, transparent 0) 0 0 / 10px 10px repeat-x;
+}
+.receipt::before { top: 0; }
+.receipt::after { bottom: 0; transform: rotate(180deg); }
+
+section, header, footer { max-width: var(--measure); margin-inline: auto; }
+
+/* ---------- type ---------- */
+
+h1, h2, h3, .mono { font-family: var(--mono); }
+
+h1 {
+  font-size: clamp(2.25rem, 7vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
+  margin: .5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  margin: 0 0 1rem;
+  display: flex; gap: .75rem; align-items: baseline;
+}
+h2 .no { color: var(--stamp); }
+
+.kicker {
+  font: 500 .8125rem/1.4 var(--mono);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.lede { font-size: 1.1875rem; margin: 0 0 1.5rem; }
+
+p { margin: 0 0 1rem; }
+
+/* ---------- hero ---------- */
+
+.barcode {
+  height: 44px;
+  width: 132px;
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 3px, transparent 3px 5px, var(--ink) 5px 6px, transparent 6px 9px,
+    var(--ink) 9px 13px, transparent 13px 15px, var(--ink) 15px 16px, transparent 16px 19px);
+}
+
+.links {
+  display: flex; flex-wrap: wrap; gap: .5rem 1.25rem;
+  list-style: none; padding: 0; margin: 0 0 .5rem;
+  font: 500 .9375rem/1.4 var(--mono);
+}
+
+.meta {
+  font: .8125rem/1.5 var(--mono);
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------- dividers: a strip of barcode ---------- */
+
+.divider {
+  height: 14px;
+  margin: 2.75rem auto;
+  max-width: var(--measure);
+  opacity: .85;
+  background: repeating-linear-gradient(90deg,
+    var(--ink) 0 2px, transparent 2px 4px, var(--ink) 4px 5px, transparent 5px 9px,
+    var(--ink) 9px 12px, transparent 12px 14px, var(--ink) 14px 15px, transparent 15px 18px);
+  -webkit-mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+          mask: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+}
+
+/* ---------- figures: receipt slips ---------- */
+
+figure {
+  margin: 1.75rem 0;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-top: 2px dashed var(--muted);
+  padding: 1rem;
+}
+figure img { display: block; width: 100%; height: auto; }
+figcaption {
+  font: .875rem/1.5 var(--mono);
+  color: var(--muted);
+  margin-top: .75rem;
+  padding-top: .75rem;
+  border-top: 1px dashed var(--rule);
+}
+.wide { margin-inline: calc(-1 * clamp(0rem, 4vw, 2rem)); }
+
+/* ---------- table: line items ---------- */
+
+.table-wrap { overflow-x: auto; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font: .9375rem/1.45 var(--mono);
+  margin: 1.5rem 0;
+}
+caption {
+  text-align: left;
+  font-size: .8125rem;
+  color: var(--muted);
+  padding-bottom: .5rem;
+}
+th, td {
+  text-align: left;
+  padding: .55rem .25rem;
+  border-bottom: 1px dashed var(--rule);
+  vertical-align: top;
+}
+th { font-weight: 400; color: var(--muted); }
+td { text-align: right; white-space: nowrap; font-weight: 600; }
+tbody tr:last-child th, tbody tr:last-child td { border-bottom: 2px solid var(--ink); }
+
+/* ---------- takeaways ---------- */
+
+.takeaways { padding-left: 1.25rem; margin: 0 0 1rem; }
+.takeaways li { margin-bottom: .75rem; }
+.takeaways li::marker { color: var(--stamp); content: "→  "; font-family: var(--mono); }
+
+.note {
+  border-left: 3px solid var(--stamp);
+  padding: .25rem 0 .25rem 1rem;
+  color: var(--muted);
+  font-size: .9375rem;
+}
+
+/* ---------- footer ---------- */
+
+footer {
+  font: .875rem/1.6 var(--mono);
+  color: var(--muted);
+  text-align: center;
+}
+footer .links { justify-content: center; margin: .75rem 0; }
+.total {
+  display: flex; justify-content: space-between;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: .5rem 0;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- motion: a gentle fade, only if wanted ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .reveal { opacity: 0; transform: translateY(8px); transition: opacity .5s ease, transform .5s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+}
+
+@media (max-width: 520px) {
+  body { font-size: 1rem; }
+  .receipt { margin: 0; box-shadow: none; }
+  figure { padding: .5rem; overflow-x: auto; }
+  figure img { min-width: 600px; }  /* keep diagram text legible; the slip scrolls sideways */
+  figure.chart img { min-width: 540px; }
+}
+.hint { display: none; }
+@media (max-width: 520px) { .hint { display: inline; } }
