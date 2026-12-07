@@ -1,31 +1,58 @@
-"""
-A sample Hello World server.
+"""Buycott backend: barcode -> parent company -> news-stance summary.
+
+GET /companyname?barcode=<UPC> looks the barcode up on go-upc.com, maps the
+brand to a parent company for a few large conglomerates, fuzzy-matches that
+name against a pre-tagged CSV of GDELT news articles, and returns the most
+common stance label with up to 10 supporting article links.
+
+Config (environment variables):
+  GO_UPC_API_KEY      go-upc.com API key (required)
+  BUYCOTT_CSV         local path to the tagged CSV; if unset, read from GCS
+  GCS_BUCKET_NAME     GCS bucket holding the CSV (default: tagged-all)
+  GCS_CSV_FILE_PATH   object name in the bucket (default: tagged_all.csv)
+  PORT                port to listen on (default: 8080)
 """
 import os
-from flask import Flask, jsonify, request
-import requests
-import pandas as pd
-from fuzzywuzzy import fuzz, process
 from io import BytesIO
-from google.cloud import storage
+
+import pandas as pd
+import requests
+from flask import Flask, request
+from fuzzywuzzy import fuzz, process
+
 app = Flask(__name__)
+
 
 @app.route("/")
 def home():
     return "This is the home page"
-storage_client = storage.Client()
+
+
 def load_csv_from_gcs(bucket_name, blob_name):
-    bucket = storage_client.bucket(bucket_name)
+    from google.cloud import storage  # imported lazily so local runs need no GCP credentials
+
+    bucket = storage.Client().bucket(bucket_name)
     blob = bucket.blob(blob_name)
     byte_stream = BytesIO()
     blob.download_to_file(byte_stream)
     byte_stream.seek(0)
     return pd.read_csv(byte_stream)
 
+
+def load_tagged_articles():
+    local_csv = os.getenv("BUYCOTT_CSV")
+    if local_csv:
+        return pd.read_csv(local_csv)
+    bucket_name = os.getenv('GCS_BUCKET_NAME', 'tagged-all')
+    blob_name = os.getenv('GCS_CSV_FILE_PATH', 'tagged_all.csv')
+    return load_csv_from_gcs(bucket_name, blob_name)
+
+
 @app.route("/companyname", methods=["GET"])
 def getCompanyName():
     barcode = request.args.get('barcode')
-    url = f"https://go-upc.com/api/v1/code/{barcode}?key=REDACTED_GO_UPC_KEY&format=true"
+    api_key = os.environ["GO_UPC_API_KEY"]
+    url = f"https://go-upc.com/api/v1/code/{barcode}?key={api_key}&format=true"
     parameters = {
         "query": barcode,
         "mode": "artlist",
@@ -163,22 +190,12 @@ def getCompanyName():
         parentCompany = "Nestle"
 
 
-    # Define the company name you have
-    if parentCompany == "":
-        company_name = companyName
-    else:
+    # Search under the parent company when we know one
+    if parentCompany != "":
         companyName = parentCompany
-
-    
-
-    
-     # Load your CSV data
     company_name = companyName
-    bucket_name = os.getenv('GCS_BUCKET_NAME', 'tagged-all')
-    blob_name = os.getenv('GCS_CSV_FILE_PATH', 'tagged_all.csv')
 
-
-    df = load_csv_from_gcs(bucket_name, blob_name)
+    df = load_tagged_articles()
     # Create a list of unique company names from your DataFrame
     unique_company_names = df['company_name'].unique()
 
