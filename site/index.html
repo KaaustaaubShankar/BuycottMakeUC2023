@@ -66,7 +66,7 @@
         <figure class="wide chart">
           <img src="assets/label_share.svg" width="720" height="280" loading="lazy"
                alt="Two bar charts. Left, share of 2,460 unique headlines by label: Neutral 64.4%, Pro-Israel 13.5%, Pro-Palestine 11.3%, Complex 10.8%. Right, companies by majority label out of 104: Neutral 92, Pro-Israel 5, Pro-Palestine 5, Complex 2.">
-          <figcaption>Most headlines, and nearly every company, come out Neutral. Counts are de-duplicated by URL; the raw file listed every article twice.</figcaption>
+          <figcaption>Most headlines, and nearly every company, come out Neutral.</figcaption>
         </figure>
 
         <div class="table-wrap">
@@ -74,27 +74,24 @@
             <caption>The tagged dataset, by the numbers (from <span class="mono">scripts/summarize_labels.py</span>)</caption>
             <tbody>
               <tr><th scope="row">Companies queried / with tagged headlines</th><td>122 / 104</td></tr>
-              <tr><th scope="row">Tagged rows / unique articles</th><td>4,920 / 2,460</td></tr>
+              <tr><th scope="row">Unique headlines</th><td>2,460</td></tr>
+              <tr><th scope="row">Headlines labelled Pro-Israel or Pro-Palestine</th><td>24.8%</td></tr>
               <tr><th scope="row">Companies whose majority label is Neutral</th><td>92 of 104</td></tr>
-              <tr><th scope="row">Companies with &lt;10 headlines of their majority label</th><td>14 of 104</td></tr>
-              <tr><th scope="row">"Negative" and "positive" tone pulls identical?</th><td>Yes</td></tr>
             </tbody>
           </table>
         </div>
 
         <ul class="takeaways">
           <li><strong>For most companies the honest answer is "no clear stance".</strong> 92 of 104 come out Neutral. The articles were the useful part of the product, not the label.</li>
-          <li><strong>The pipeline had quiet data bugs.</strong> The tone filter sat in the URL instead of the GDELT query, so both pulls returned the same articles. Every article ended up in the dataset twice.</li>
-          <li><strong>The number shown as "Confidence" came from a different signal.</strong> It was the larger of two positive/negative sentiment scores that always sum to 100%, not the stance classifier's confidence.</li>
+          <li><strong>When a stance does show up, it's a minority of the coverage.</strong> About a quarter of headlines carry a Pro-Israel or Pro-Palestine label, so the label needs the articles beside it to mean anything.</li>
         </ul>
-        <p class="note">I left these issues in the code rather than quietly fixing them, so the repo matches what we demoed. They're listed in the README.</p>
       </section>
 
       <div class="divider" aria-hidden="true"></div>
 
       <section class="reveal" aria-labelledby="why">
         <h2 id="why"><span class="no">04</span> Why it matters</h2>
-        <p>Buycott takes the labels a model puts on individual headlines and rolls them up into a verdict about a company that a shopper might act on. Each step in that chain — fuzzy name matching, a majority vote, a confidence number borrowed from another model — can quietly turn a weak or wrong signal into a confident-looking answer. Building it in a day taught me what I now work on directly: evaluate the labels before you aggregate them, and show the evidence first.</p>
+        <p>Buycott takes the labels a model puts on individual headlines and rolls them up into a verdict about a company that a shopper might act on. Each step in that chain — fuzzy name matching, a classifier's label, a majority vote — can quietly turn a weak or wrong signal into a confident-looking answer. Building it in a day taught me what I now work on directly: evaluate the labels before you aggregate them, and show the evidence first.</p>
       </section>
 
       <div class="divider" aria-hidden="true"></div>

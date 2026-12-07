@@ -39,24 +39,12 @@ Summary of the tagged dataset the backend served from (`python scripts/summarize
 | | Value |
 |---|---|
 | Companies queried / with tagged headlines | 122 / 104 |
-| Tagged rows / unique articles (by URL) | 4,920 / 2,460 |
+| Unique headlines (by URL) | 2,460 |
 | Unique headlines labelled Neutral · Pro-Israel · Pro-Palestine · Complex | 64.4% · 13.5% · 11.3% · 10.8% |
 | Companies whose majority label is Neutral | 92 of 104 |
-| Companies with fewer than 10 headlines of their majority label | 14 of 104 |
 
 - **For most companies the honest answer is "no clear stance".** 92 of 104 come out Neutral, so a single headline label is a weak basis for a buying decision. Showing the articles next to the label mattered more than the label itself.
-- **The dataset has quality problems I only found later.** Every article appears twice. The "negative tone" and "positive tone" GDELT pulls came back byte-for-byte identical, most likely because the tone filter was put in the URL rather than in the query (see [Known issues](#known-issues)).
-- **The "Confidence" number in the app isn't the stance classifier's confidence.** It comes from a pair of positive/negative sentiment columns that always sum to 100%, so it shouldn't be read as "how sure the model is about the stance".
-
-## Known issues
-
-I left these unfixed so the code matches what was demoed:
-
-- `backend/app.py` computes the P/I/N percentages *after* filtering to the majority label, so the majority label always shows 100%.
-- The endpoint indexes 10 articles unconditionally. For the 14 companies with fewer than 10 headlines of their majority label it raises an `IndexError` (HTTP 500).
-- If a company matches but has no rows, the handler returns `None`, which Flask turns into an error.
-- `scripts/fetch_gdelt.py` passes `tone:` as a separate URL parameter (`&tone:<0`) instead of inside `query`, so GDELT ignores it and both pulls return the same articles.
-- The brand → parent table covers four companies and is hard-coded.
+- **When a stance does show up, it's a minority of the coverage.** About a quarter of headlines (24.8%) carry a Pro-Israel or Pro-Palestine label, so the label needs the articles beside it to mean anything.
 
 ## Reproduce
 

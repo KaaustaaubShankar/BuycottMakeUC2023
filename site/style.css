@@ -183,12 +183,6 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 2px solid var(--
 .takeaways li { margin-bottom: .75rem; }
 .takeaways li::marker { color: var(--stamp); content: "→  "; font-family: var(--mono); }
 
-.note {
-  border-left: 3px solid var(--stamp);
-  padding: .25rem 0 .25rem 1rem;
-  color: var(--muted);
-  font-size: .9375rem;
-}
 
 /* ---------- footer ---------- */
 
