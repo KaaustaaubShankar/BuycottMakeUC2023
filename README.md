@@ -4,7 +4,7 @@
 
 **MakeUC 2023 — First Place Overall · Best Social Issues Hack · Best Use of Google Cloud · Wolfram Research Wolfram Award**
 
-[![Explainer site](https://img.shields.io/badge/explainer-site-2B4C7E)](TODO-kaaustaaub-netlify-url) [![License: MIT](https://img.shields.io/badge/license-MIT-1B1B1B)](LICENSE)
+[![Explainer site](https://img.shields.io/badge/explainer-site-2B4C7E)](https://buycott.netlify.app/) [![License: MIT](https://img.shields.io/badge/license-MIT-1B1B1B)](LICENSE)
 
 ![Pipeline: scan, look up the brand, map it to a parent company, fuzzy-match against tagged news headlines, tally the majority label](results/pipeline.svg)
 <sub>One scan, five steps. The news tagging happened offline before the demo; the app only reads the results.</sub>
