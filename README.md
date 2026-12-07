@@ -30,7 +30,14 @@ People who want to boycott (or support) a company over a political issue face tw
 | Data collection | GDELT 2.0 DOC API, one query per company for 122 large companies | [`scripts/fetch_gdelt.py`](scripts/fetch_gdelt.py) |
 | Stance tagging | A text classifier run over headlines (not included in this repo) | — |
 
-**What I built:** the Flask backend and its Google Cloud deployment (Cloud Run, Cloud Storage), and the Flutter front end. Team: Kaaustaaub Shankar, Arya Garg, Aniruddh Ramesh and Ary Sharma.
+## Who did what
+
+| Person | Role |
+|---|---|
+| Kaaustaaub Shankar | Backend deployment on Google Cloud, model training, Flutter front end |
+| Arya Garg | Backend deployment on Google Cloud, model training, Flutter front end |
+| Aniruddh Ramesh | Flutter front end, initial backend setup |
+| Ary Sharma | Flutter front end |
 
 ## What the data shows
 
@@ -102,7 +109,7 @@ site/           one-page explainer (static HTML/CSS, deployed on Netlify)
 
 ## Acknowledgements
 
-Built in 24 hours at MakeUC 2023 (University of Cincinnati) with help from the MakeUC mentors. Team: Kaaustaaub Shankar, Arya Garg, Aniruddh Ramesh and Ary Sharma. UI wireframes: [Figma](https://www.figma.com/file/hLltpAIFZgDGJQ2jvNxi9M/app-layout?type=whiteboard&t=rD9BRoZCCu2BGTh9-6).
+Built in 24 hours at MakeUC 2023 (University of Cincinnati) with help from the MakeUC mentors. UI wireframes: [Figma](https://www.figma.com/file/hLltpAIFZgDGJQ2jvNxi9M/app-layout?type=whiteboard&t=rD9BRoZCCu2BGTh9-6).
 
 **Awards at MakeUC 2023:** First Place Overall, Best Social Issues Hack, Best Use of Google Cloud, and the Wolfram Research Wolfram Award.
 
