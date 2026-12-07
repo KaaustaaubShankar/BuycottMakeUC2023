@@ -1,0 +1,28 @@
+name: buycott
+version: 1.0.0+1
+publish_to: none
+description: Scan a barcode, see what the news says about the company behind it.
+environment: 
+  sdk: '>=3.1.5 <4.0.0'
+
+dependencies: 
+  cupertino_icons: ^1.0.2
+  get: 4.6.6
+  flutter: 
+    sdk: flutter
+  image_picker: ^1.0.4
+  google_ml_kit: ^0.16.2
+  camera: ^0.10.5+5
+  http: ^1.1.0
+  pie_chart: ^5.3.2
+  fl_chart: ^0.36.0
+  url_launcher: ^6.1.0
+
+dev_dependencies: 
+  flutter_lints: ^3.0.1
+  flutter_test: 
+    sdk: flutter
+
+flutter: 
+  uses-material-design: true
+

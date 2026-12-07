@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" role="img" aria-labelledby="t d" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title id="t">Stance labels in the Buycott news dataset</title>
+  <desc id="d">Left: share of 2,460 unique headlines by label. Neutral 64.4%, Pro-Israel 13.5%, Pro-Palestine 11.3%, Complex 10.8%. Right: companies by their majority label, out of 104. Neutral 92, Pro-Israel 5, Pro-Palestine 5, Complex 2.</desc>
+  <rect width="720" height="280" fill="#FBFAF6"/>
+  <g fill="#1B1B1B" font-size="13" font-weight="600">
+    <text x="130" y="36">Share of 2,460 unique headlines</text>
+    <text x="470" y="36">Companies by majority label (n=104)</text>
+  </g>
+  <g stroke="#D9D4C7" stroke-width="1">
+    <line x1="130" y1="56" x2="130" y2="226"/>
+    <line x1="470" y1="56" x2="470" y2="226"/>
+  </g>
+  <g fill="#3A3833" font-size="13" text-anchor="end">
+    <text x="118" y="85">Neutral</text>
+    <text x="118" y="125">Pro-Israel</text>
+    <text x="118" y="165">Pro-Palestine</text>
+    <text x="118" y="205">Complex</text>
+  </g>
+  <g fill="#2B4C7E">
+    <rect x="130" y="69" width="239" height="22" rx="2"><title>Neutral: 1,585 headlines (64.4%)</title></rect>
+    <rect x="130" y="109" width="50" height="22" rx="2"><title>Pro-Israel: 331 headlines (13.5%)</title></rect>
+    <rect x="130" y="149" width="42" height="22" rx="2"><title>Pro-Palestine: 279 headlines (11.3%)</title></rect>
+    <rect x="130" y="189" width="40" height="22" rx="2"><title>Complex: 265 headlines (10.8%)</title></rect>
+    <rect x="470" y="69" width="202" height="22" rx="2"><title>Neutral: 92 companies</title></rect>
+    <rect x="470" y="109" width="11" height="22" rx="2"><title>Pro-Israel: 5 companies</title></rect>
+    <rect x="470" y="149" width="11" height="22" rx="2"><title>Pro-Palestine: 5 companies</title></rect>
+    <rect x="470" y="189" width="4.5" height="22" rx="2"><title>Complex: 2 companies</title></rect>
+  </g>
+  <g fill="#1B1B1B" font-size="13">
+    <text x="377" y="85">64.4%</text>
+    <text x="188" y="125">13.5%</text>
+    <text x="180" y="165">11.3%</text>
+    <text x="178" y="205">10.8%</text>
+    <text x="680" y="85">92</text>
+    <text x="489" y="125">5</text>
+    <text x="489" y="165">5</text>
+    <text x="482" y="205">2</text>
+  </g>
+  <text x="20" y="258" fill="#5E5B55" font-size="11">Source: team stance classifier on GDELT headlines, Nov 2023. De-duplicated by URL.</text>
+</svg>

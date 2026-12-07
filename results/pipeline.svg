@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" role="img" aria-labelledby="pt pd" font-family="'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+  <title id="pt">How Buycott answers a barcode scan</title>
+  <desc id="pd">Five steps. 1 Scan: the Flutter app reads the barcode on-device with ML Kit. 2 Look up: the Flask backend asks go-upc.com for the brand. 3 Map: a hand-written table maps brands to parent companies. 4 Match: the company name is fuzzy-matched against GDELT headlines that were tagged with a stance label offline. 5 Tally: the most common label is returned with up to 10 article links.</desc>
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5E5B55"/>
+    </marker>
+  </defs>
+  <rect width="960" height="300" fill="#FBFAF6"/>
+  <!-- barcode strip -->
+  <g fill="#1B1B1B">
+    <rect x="40" y="28" width="3" height="34"/><rect x="46" y="28" width="1" height="34"/><rect x="50" y="28" width="2" height="34"/><rect x="55" y="28" width="4" height="34"/><rect x="62" y="28" width="1" height="34"/><rect x="66" y="28" width="2" height="34"/><rect x="71" y="28" width="1" height="34"/><rect x="75" y="28" width="3" height="34"/><rect x="81" y="28" width="1" height="34"/><rect x="85" y="28" width="2" height="34"/><rect x="90" y="28" width="4" height="34"/><rect x="97" y="28" width="1" height="34"/><rect x="101" y="28" width="3" height="34"/>
+  </g>
+  <text x="116" y="52" fill="#1B1B1B" font-size="18" font-weight="600">barcode → parent company → what the news says</text>
+  <g font-size="13">
+    <g>
+      <rect x="40" y="100" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="1.5"/>
+      <text x="56" y="126" fill="#2B4C7E" font-weight="600">01 SCAN</text>
+      <text x="56" y="152" fill="#1B1B1B">Flutter app</text>
+      <text x="56" y="172" fill="#3A3833">ML Kit reads</text>
+      <text x="56" y="192" fill="#3A3833">the UPC on-device</text>
+    </g>
+    <g>
+      <rect x="220" y="100" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="1.5"/>
+      <text x="236" y="126" fill="#2B4C7E" font-weight="600">02 LOOK UP</text>
+      <text x="236" y="152" fill="#1B1B1B">Flask backend</text>
+      <text x="236" y="172" fill="#3A3833">go-upc.com</text>
+      <text x="236" y="192" fill="#3A3833">UPC → brand</text>
+    </g>
+    <g>
+      <rect x="400" y="100" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="1.5"/>
+      <text x="416" y="126" fill="#2B4C7E" font-weight="600">03 MAP</text>
+      <text x="416" y="152" fill="#1B1B1B">Brand table</text>
+      <text x="416" y="172" fill="#3A3833">Sprite → Coca-Cola</text>
+      <text x="416" y="192" fill="#3A3833">4 conglomerates</text>
+    </g>
+    <g>
+      <rect x="580" y="100" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="1.5"/>
+      <text x="596" y="126" fill="#2B4C7E" font-weight="600">04 MATCH</text>
+      <text x="596" y="152" fill="#1B1B1B">Fuzzy match</text>
+      <text x="596" y="172" fill="#3A3833">vs. tagged GDELT</text>
+      <text x="596" y="192" fill="#3A3833">headlines (GCS)</text>
+    </g>
+    <g>
+      <rect x="760" y="100" width="160" height="120" rx="4" fill="#FFFFFF" stroke="#1B1B1B" stroke-width="1.5"/>
+      <text x="776" y="126" fill="#2B4C7E" font-weight="600">05 TALLY</text>
+      <text x="776" y="152" fill="#1B1B1B">Majority label</text>
+      <text x="776" y="172" fill="#3A3833">+ up to 10</text>
+      <text x="776" y="192" fill="#3A3833">article links</text>
+    </g>
+  </g>
+  <g stroke="#5E5B55" stroke-width="1.5" marker-end="url(#ah)">
+    <line x1="200" y1="160" x2="218" y2="160"/>
+    <line x1="380" y1="160" x2="398" y2="160"/>
+    <line x1="560" y1="160" x2="578" y2="160"/>
+    <line x1="740" y1="160" x2="758" y2="160"/>
+  </g>
+  <line x1="40" y1="250" x2="920" y2="250" stroke="#5E5B55" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="40" y="276" fill="#5E5B55" font-size="12">Offline, before the demo: GDELT DOC API → headlines for 122 companies → stance classifier → tagged_all.csv in Cloud Storage</text>
+</svg>

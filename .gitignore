@@ -1,0 +1,24 @@
+# Data: regenerate with scripts/fetch_gdelt.py (see README)
+data/*.csv
+*.csv
+*.zip
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Secrets
+.env
+.env.*
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Curated summary tables are tracked
+!results/*.csv

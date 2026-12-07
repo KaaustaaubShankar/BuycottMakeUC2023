@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Buycott — scan a barcode, read the news behind the brand</title>
+  <meta name="description" content="First Place Overall at MakeUC 2023, a 24-hour build: scan a product barcode, find its parent company, and see how news coverage labels that company's stance on the Israel–Palestine conflict, with the articles as evidence.">
+
+  <!-- TODO(kaaustaaub): once deployed, make og:image and og:url absolute (https://<your-site>.netlify.app/...) so LinkedIn/Slack previews load. -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Buycott — barcode → parent company → what the news says">
+  <meta property="og:description" content="First Place Overall at MakeUC 2023. A 24-hour build (Flutter + Flask + GDELT), and an honest look at how little a single stance label tells you.">
+  <meta property="og:image" content="assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M1 2h2v12H1zM4 2h1v12H4zM6 2h3v12H6zM10 2h1v12h-1zM12 2h3v12h-3z' fill='%231B1B1B'/%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="receipt">
+    <header class="reveal">
+      <div class="barcode" aria-hidden="true"></div>
+      <p class="kicker">MakeUC 2023 · 24-hour build · First Place Overall</p>
+      <h1>Buycott</h1>
+      <p class="lede">Scan a product's barcode, find the company that owns it, and see how recent news covers that company on the Israel–Palestine conflict, with the articles laid out as evidence.</p>
+      <ul class="awards" aria-label="Awards at MakeUC 2023">
+        <li>First Place Overall</li>
+        <li>Best Social Issues Hack</li>
+        <li>Best Use of Google Cloud</li>
+        <li>Wolfram Research Wolfram Award</li>
+      </ul>
+      <ul class="links">
+        <li><a href="https://github.com/KaaustaaubShankar/BuycottMakeUC2023">Code on GitHub</a></li>
+      </ul>
+      <p class="meta">Flutter · Flask · Google Cloud Run · GDELT</p>
+    </header>
+
+    <main id="main">
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="reveal" aria-labelledby="q">
+        <h2 id="q"><span class="no">01</span> The question</h2>
+        <p>People who want to boycott or support a company over a political issue face two lookups at the shelf. Which conglomerate owns this brand? And what has that company actually said or done? A can of Sprite doesn't say "Coca-Cola" on the front.</p>
+        <p>We wanted a phone app that answers both from a barcode. It shows a summary label, but it puts the underlying news articles right next to it, so the person can judge for themselves.</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="reveal" aria-labelledby="how">
+        <h2 id="how"><span class="no">02</span> How it works</h2>
+        <figure class="wide">
+          <img src="assets/pipeline.svg" width="960" height="300"
+               alt="Five-step pipeline. 01 Scan: the Flutter app reads the barcode on-device with ML Kit. 02 Look up: the Flask backend asks go-upc.com for the brand. 03 Map: a brand table maps the brand to a parent company. 04 Match: the name is fuzzy-matched against GDELT headlines tagged with stance labels. 05 Tally: the majority label is returned with up to 10 article links.">
+          <figcaption><span class="hint">Scroll sideways to see all five steps. </span>One scan, five steps. The news tagging ran offline before the demo; at scan time the backend only reads a CSV from Cloud Storage.</figcaption>
+        </figure>
+        <p>The app decodes the barcode on the phone and sends it to a small Flask service on Cloud Run. The service asks go-upc.com for the brand and walks it up to a parent company using a hand-written table for four conglomerates. It then fuzzy-matches the company against a dataset we built that night: headlines from the GDELT news index for 122 large companies, each tagged <em>Pro-Israel</em>, <em>Pro-Palestine</em>, <em>Neutral</em> or <em>Complex</em> by a text classifier. The response is the company's most common label plus ten headlines the user can tap through to read.</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="reveal" aria-labelledby="found">
+        <h2 id="found"><span class="no">03</span> What I found</h2>
+        <p>Looking back at the dataset the app served from, the main finding is how little signal a single label carries.</p>
+
+        <figure class="wide chart">
+          <img src="assets/label_share.svg" width="720" height="280" loading="lazy"
+               alt="Two bar charts. Left, share of 2,460 unique headlines by label: Neutral 64.4%, Pro-Israel 13.5%, Pro-Palestine 11.3%, Complex 10.8%. Right, companies by majority label out of 104: Neutral 92, Pro-Israel 5, Pro-Palestine 5, Complex 2.">
+          <figcaption>Most headlines, and nearly every company, come out Neutral.</figcaption>
+        </figure>
+
+        <div class="table-wrap">
+          <table>
+            <caption>The tagged dataset, by the numbers (from <span class="mono">scripts/summarize_labels.py</span>)</caption>
+            <tbody>
+              <tr><th scope="row">Companies queried / with tagged headlines</th><td>122 / 104</td></tr>
+              <tr><th scope="row">Unique headlines</th><td>2,460</td></tr>
+              <tr><th scope="row">Headlines labelled Pro-Israel or Pro-Palestine</th><td>24.8%</td></tr>
+              <tr><th scope="row">Companies whose majority label is Neutral</th><td>92 of 104</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="takeaways">
+          <li><strong>For most companies the honest answer is "no clear stance".</strong> 92 of 104 come out Neutral. The articles were the useful part of the product, not the label.</li>
+          <li><strong>When a stance does show up, it's a minority of the coverage.</strong> About a quarter of headlines carry a Pro-Israel or Pro-Palestine label, so the label needs the articles beside it to mean anything.</li>
+        </ul>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="reveal" aria-labelledby="why">
+        <h2 id="why"><span class="no">04</span> Why it matters</h2>
+        <p>Buycott takes the labels a model puts on individual headlines and rolls them up into a verdict about a company that a shopper might act on. Each step in that chain — fuzzy name matching, a classifier's label, a majority vote — can quietly turn a weak or wrong signal into a confident-looking answer. Building it in a day taught me what I now work on directly: evaluate the labels before you aggregate them, and show the evidence first.</p>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+
+      <section class="reveal" aria-labelledby="team">
+        <h2 id="team"><span class="no">05</span> Who did what</h2>
+        <dl class="team">
+          <div><dt>Kaaustaaub Shankar</dt><dd>Backend deployment on Google Cloud, model training, Flutter front end</dd></div>
+          <div><dt>Arya Garg</dt><dd>Backend deployment on Google Cloud, model training, Flutter front end</dd></div>
+          <div><dt>Aniruddh Ramesh</dt><dd>Flutter front end, initial backend setup</dd></div>
+          <div><dt>Ary Sharma</dt><dd>Flutter front end</dd></div>
+        </dl>
+      </section>
+
+      <div class="divider" aria-hidden="true"></div>
+    </main>
+
+    <footer class="reveal">
+      <ul class="links">
+        <li><a href="https://github.com/KaaustaaubShankar">GitHub</a></li>
+      </ul>
+      <p>News data: <a href="https://www.gdeltproject.org/">GDELT Project</a> · Product data: <a href="https://go-upc.com/">go-upc.com</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Subtle fade-in on scroll; skipped entirely when the user prefers reduced motion.
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js');
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+      }, { threshold: 0.12 });
+      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+    }
+  </script>
+</body>
+</html>
